@@ -33,7 +33,32 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+void display(int n)
+{
+    static float base = 100.25;
+    printf("%.2f  ", base + n);
+    base = base + 100.25;
+}
+
+int main()
+{
+    int input, i;
+
+    printf("Enter a number: ");
+    scanf("%d", &input);
+
+    for (i = 0; i < 5; i++)
+        display(input);
+    printf("\n");
+    return 0;
+}
+~~~
 # Output:
+<img width="432" height="86" alt="image" src="https://github.com/user-attachments/assets/b7f12ba0-db2b-446f-b548-1a8a26dbb713" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +104,52 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+int add(int a, int b)      { return a + b; }
+int subtract(int a, int b) { return a - b; }
+int multiply(int a, int b) { return a * b; }
+int divide(int a, int b)   { return a / b; }
+
+int main()
+{
+    int num1, num2, choice, result;
+    int (*operation)(int, int);
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &num1, &num2);
+
+    printf("\nMenu\n1. Add\n2. Subtract\n3. Multiply\n4. Divide\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1: operation = add; break;
+        case 2: operation = subtract; break;
+        case 3: operation = multiply; break;
+        case 4:
+            if (num2 == 0)
+            {
+                printf("Error: Division by zero is not allowed\n");
+                return 0;
+            }
+            operation = divide;
+            break;
+        default:
+            printf("Invalid choice\n");
+            return 0;
+    }
+
+    result = operation(num1, num2);
+    printf("Result = %d\n", result);
+    return 0;
+}
+~~~
 # Output:
+<img width="417" height="438" alt="image" src="https://github.com/user-attachments/assets/de151b35-3cf2-471a-a2d9-40d637f32c6e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +193,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+struct employee
+{
+    int eno;
+    char ename[30];
+    float salary;
+};
+
+int main()
+{
+    struct employee emp[20];
+    int n, i;
+    float high;
+
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEmployee %d\n", i + 1);
+        printf("Enter employee number: ");
+        scanf("%d", &emp[i].eno);
+        printf("Enter employee name: ");
+        scanf(" %[^\n]", emp[i].ename);
+        printf("Enter employee salary: ");
+        scanf("%f", &emp[i].salary);
+    }
+
+    high = emp[0].salary;
+    for (i = 1; i < n; i++)
+        if (emp[i].salary > high)
+            high = emp[i].salary;
+
+    printf("\nEmployee(s) with the highest salary:\n");
+    for (i = 0; i < n; i++)
+        if (emp[i].salary == high)
+            printf("Emp No: %d, Name: %s, Salary: %.2f\n", emp[i].eno, emp[i].ename, emp[i].salary);
+    return 0;
+}
+~~~
 # Output:
+<img width="583" height="637" alt="image" src="https://github.com/user-attachments/assets/8792e3b5-d6e5-404e-9e4a-71fae7c7e3c6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +280,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+struct date
+{
+    int c_date, c_month, c_year;
+    int b_date, b_month, b_year;
+    int cal_date, cal_month, cal_year;
+};
+
+struct date *findAge(struct date *d)
+{
+    int month[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    if (d->b_date > d->c_date)
+    {
+        d->c_date = d->c_date + month[d->c_month - 2];
+        d->c_month = d->c_month - 1;
+    }
+    if (d->b_month > d->c_month)
+    {
+        d->c_year = d->c_year - 1;
+        d->c_month = d->c_month + 12;
+    }
+
+    d->cal_date = d->c_date - d->b_date;
+    d->cal_month = d->c_month - d->b_month;
+    d->cal_year = d->c_year - d->b_year;
+    return d;
+}
+
+int main()
+{
+    struct date d = {19, 12, 2026, 25, 8, 2005, 0, 0, 0};
+    struct date *p;
+
+    p = findAge(&d);
+    printf("Present age = %d years, %d months, %d days\n", p->cal_year, p->cal_month, p->cal_date);
+    return 0;
+}
+~~~
 # Output:
+
+<img width="438" height="50" alt="image" src="https://github.com/user-attachments/assets/b34023ec-4d6d-4e71-8019-8e66ec0b17dd" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +360,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+union abc
+{
+    int a;
+    char b;
+};
+
+int main()
+{
+    union abc var;
+    union abc *ptr = &var;
+
+    ptr->a = 90;
+    printf("Integer value   : %d\n", ptr->a);
+    printf("Character value : %c\n", ptr->b);
+    return 0;
+}
+~~~
 # Output:
+
+<img width="320" height="81" alt="image" src="https://github.com/user-attachments/assets/e25f1ede-6b38-49fa-beea-f48b59234d8f" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
